@@ -1020,8 +1020,6 @@ PRIVACIDAD = f'''<p class="lead">Esta política explica qué información se tra
 <li>Puedes inhabilitar la publicidad personalizada en la <a href="https://adssettings.google.com" rel="noopener" target="_blank">configuración de anuncios de Google</a>.</li>
 <li>También puedes consultar <a href="https://www.aboutads.info" rel="noopener" target="_blank">aboutads.info</a> para inhabilitar cookies de proveedores externos y conocer cómo <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">Google usa los datos de los sitios que usan sus servicios</a>.</li>
 </ul>
-<h2>Publicidad de otras redes</h2>
-<p>En las guías mostramos un banner publicitario servido por una red de anuncios externa (bicea.org). Esa red puede usar cookies o identificadores del navegador para elegir y medir los anuncios. Los anuncios van siempre rotulados como «Publicidad» y no aparecen en las calculadoras ni en las páginas legales. Puedes limitar estas cookies desde la configuración de tu navegador o con un bloqueador de anuncios.</p>
 {ANALITICA}<h2>Tipografías de Google Fonts</h2>
 <p>Las tipografías se cargan desde Google Fonts. Al visitar el sitio, tu navegador se conecta a servidores de Google, que pueden registrar tu dirección IP como parte del servicio.</p>
 <h2>Datos que nos envías por correo</h2>
@@ -1091,7 +1089,7 @@ def render(file, title, desc, h1, tag, body, calc="index.html#inicio", resumen=N
     more = ""
     if more_from:
         more = '<h2>Sigue leyendo</h2>' + cards(more_from) + '<p><a href="blog.html">← Ver todas las guías</a> · <a href="index.html#inicio">Volver a la calculadora</a></p>'
-    out = (TPL.replace("@ADS@", ADS if article else "").replace("@GA@", GA).replace("@AD1@", AD_NATIVO if (article and file not in ("blog.html","glosario-laboral.html")) else "").replace("@JSONLD@", jsonld).replace("@METALINE@", metaline).replace("@CTA@", cta).replace("@DISC@", disc)
+    out = (TPL.replace("@ADS@", ADS if article else "").replace("@GA@", GA).replace("@AD1@", "").replace("@JSONLD@", jsonld).replace("@METALINE@", metaline).replace("@CTA@", cta).replace("@DISC@", disc)
               .replace("@RESUMEN@", res).replace("@TOC@", toc).replace("@BODY@", body).replace("@FAQ@", fq).replace("@FUENTES@", fuentes_html(fuentes) if fuentes else "")
               .replace("@MORE@", more).replace("@FOOTGUIAS@", FOOT + '<a href="blog.html">Ver todas las guías</a>')
               .replace("@TITLE@", esc(title)).replace("@DESC@", esc(desc)).replace("@FILE@", file).replace("@DOM@", DOMINIO)
