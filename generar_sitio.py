@@ -98,6 +98,7 @@ nav a:not(.btn){text-decoration:none;color:var(--muted);font-size:.93rem}nav a:n
 h1{font:800 clamp(1.9rem,6vw,2.8rem)/1.06 var(--sans);font-stretch:116%;letter-spacing:-.018em;margin:.5rem 0 .7rem;text-wrap:balance}
 h2{font:800 1.5rem/1.2 var(--sans);font-stretch:108%;letter-spacing:-.01em;margin:2.4rem 0 .5rem;scroll-margin-top:1rem;padding-top:1.1rem;border-top:2px solid var(--ink)}
 h3{font-size:1.05rem;font-weight:700;margin:1.4rem 0 .2rem}
+.ad-slot{margin:2.2rem 0 0;min-height:140px;contain:layout}.ad-slot small{display:block;font:600 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
 p,li{max-width:66ch}p{margin:.6rem 0 1rem}li{margin:.3rem 0}
 .meta{color:var(--muted);font-size:.9rem}
 a{color:var(--accent);text-underline-offset:3px}
@@ -135,6 +136,7 @@ footer b{color:var(--on-ink)}
 @RESUMEN@
 @TOC@
 @BODY@
+@AD1@
 @FAQ@
 @FUENTES@
 @CTA@
@@ -157,6 +159,9 @@ elif GA_ID:
           f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA_ID}");</script>')
 else:
     GA = ""
+AD_NATIVO = ('<aside class="ad-slot" aria-label="Publicidad"><small>Publicidad</small>'
+              '<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/7a3a14a8d0b6fa81c3cd432b35277175"></script>'
+              '<div id="container-7a3a14a8d0b6fa81c3cd432b35277175"></div></aside>')
 ANALITICA = ('<h2>Analítica de visitas (Google Analytics)</h2>'
              '<p>Usamos Google Analytics para conocer, de forma agregada, qué páginas se visitan, desde qué países o dispositivos y desde qué enlaces llegan los visitantes. Google Analytics usa cookies y recibe información técnica de tu navegador. Los datos se usan solo con fines estadísticos y para mejorar las guías. Los valores que escribes en la calculadora no se envían a Google Analytics. '
              'Puedes impedir la medición con el <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">complemento de inhabilitación de Google Analytics</a> o bloqueando las cookies en tu navegador.</p>') if GA_ID else ""
@@ -1015,6 +1020,8 @@ PRIVACIDAD = f'''<p class="lead">Esta política explica qué información se tra
 <li>Puedes inhabilitar la publicidad personalizada en la <a href="https://adssettings.google.com" rel="noopener" target="_blank">configuración de anuncios de Google</a>.</li>
 <li>También puedes consultar <a href="https://www.aboutads.info" rel="noopener" target="_blank">aboutads.info</a> para inhabilitar cookies de proveedores externos y conocer cómo <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">Google usa los datos de los sitios que usan sus servicios</a>.</li>
 </ul>
+<h2>Publicidad de otras redes</h2>
+<p>En las guías mostramos un banner publicitario servido por una red de anuncios externa (bicea.org). Esa red puede usar cookies o identificadores del navegador para elegir y medir los anuncios. Los anuncios van siempre rotulados como «Publicidad» y no aparecen en las calculadoras ni en las páginas legales. Puedes limitar estas cookies desde la configuración de tu navegador o con un bloqueador de anuncios.</p>
 {ANALITICA}<h2>Tipografías de Google Fonts</h2>
 <p>Las tipografías se cargan desde Google Fonts. Al visitar el sitio, tu navegador se conecta a servidores de Google, que pueden registrar tu dirección IP como parte del servicio.</p>
 <h2>Datos que nos envías por correo</h2>
@@ -1084,7 +1091,7 @@ def render(file, title, desc, h1, tag, body, calc="index.html#inicio", resumen=N
     more = ""
     if more_from:
         more = '<h2>Sigue leyendo</h2>' + cards(more_from) + '<p><a href="blog.html">← Ver todas las guías</a> · <a href="index.html#inicio">Volver a la calculadora</a></p>'
-    out = (TPL.replace("@ADS@", ADS if article else "").replace("@GA@", GA).replace("@JSONLD@", jsonld).replace("@METALINE@", metaline).replace("@CTA@", cta).replace("@DISC@", disc)
+    out = (TPL.replace("@ADS@", ADS if article else "").replace("@GA@", GA).replace("@AD1@", AD_NATIVO if (article and file not in ("blog.html","glosario-laboral.html")) else "").replace("@JSONLD@", jsonld).replace("@METALINE@", metaline).replace("@CTA@", cta).replace("@DISC@", disc)
               .replace("@RESUMEN@", res).replace("@TOC@", toc).replace("@BODY@", body).replace("@FAQ@", fq).replace("@FUENTES@", fuentes_html(fuentes) if fuentes else "")
               .replace("@MORE@", more).replace("@FOOTGUIAS@", FOOT + '<a href="blog.html">Ver todas las guías</a>')
               .replace("@TITLE@", esc(title)).replace("@DESC@", esc(desc)).replace("@FILE@", file).replace("@DOM@", DOMINIO)
