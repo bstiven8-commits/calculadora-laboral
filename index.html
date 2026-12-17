@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Calculadora Laboral Colombia 2026 - Seguridad Social y Liquidación</title>
-<meta name="description" content="Calculadora PILA para independientes en Colombia, cálculo de horas extra 2026, vacaciones, liquidación laboral y seguridad social según la normativa vigente.">
+<title>Calculadora Laboral Colombia 2027 - Salario Mínimo, PILA y Liquidación</title>
+<meta name="description" content="Calculadora laboral con el salario mínimo 2027 ($1.927.746) y 2026: PILA para independientes, horas extra, vacaciones, liquidación y seguridad social en Colombia.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
 <link rel="canonical" href="https://calculadoralaboralcolombia.online/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculadora Laboral Colombia 2026">
+<meta property="og:title" content="Calculadora Laboral Colombia 2027">
 <meta property="og:description" content="PILA para independientes, liquidación, horas extra y vacaciones.">
 <meta property="og:url" content="https://calculadoralaboralcolombia.online/">
 <meta name="geo.region" content="CO">
@@ -373,7 +373,7 @@ dialog.dlg::backdrop{background:rgba(13,20,36,.65)}
   <div class="top-in">
     <a class="brand" href="#inicio">
       <span class="logo" aria-hidden="true"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg></span>
-      <span><h1>Calculadora Laboral</h1><small>Colombia 2026</small></span>
+      <span><h1>Calculadora Laboral</h1><small>Colombia · mínimo 2027</small></span>
     </a>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
       <svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>
@@ -386,6 +386,7 @@ dialog.dlg::backdrop{background:rgba(13,20,36,.65)}
 
   <!-- ============ INICIO ============ -->
   <section id="tab-inicio" class="panel" role="tabpanel" aria-labelledby="tb-inicio" hidden>
+    <a class="note info" href="salario-minimo-2027.html" style="display:block;margin-bottom:1rem;text-decoration:none"><b>Nuevo: salario mínimo 2027 de $ 1.927.746</b> y auxilio de transporte de $ 294.254. La calculadora lo aplica desde el 1 de enero; puedes usarlo ya en Ajustes. Lee qué cambia →</a>
     <div class="hero" id="hero"></div>
     <div class="tiles" id="tiles"></div>
 
@@ -624,18 +625,19 @@ dialog.dlg::backdrop{background:rgba(13,20,36,.65)}
 
   <!-- ============ AJUSTES ============ -->
   <section id="tab-ajustes" class="panel" role="tabpanel" aria-labelledby="tb-ajustes" hidden>
-    <p class="lead">Valores de referencia de 2026, tu fecha de pago, apariencia y copia de seguridad. Todas las calculadoras usan estos valores.</p>
+    <p class="lead">Salario mínimo de 2026 o 2027, tu fecha de pago, apariencia y copia de seguridad. Todas las calculadoras usan estos valores.</p>
     <div class="grid2">
       <div class="card">
         <h2>Valores de referencia</h2>
-        <div class="field" style="margin-top:.8rem"><label for="par-smmlv">Salario mínimo mensual (SMMLV)</label><div class="money"><span>$</span><input id="par-smmlv" inputmode="numeric" autocomplete="off"></div><span class="hint">Decreto 1469 de 2025.</span></div>
-        <div class="field"><label for="par-aux">Auxilio de transporte</label><div class="money"><span>$</span><input id="par-aux" inputmode="numeric" autocomplete="off"></div><span class="hint">Decreto 1470 de 2025.</span></div>
+        <div class="field" style="margin-top:.8rem"><label for="par-anio">Año de los valores</label><select id="par-anio"><option value="auto">Automático (2026 hasta el 31 de diciembre, 2027 desde el 1 de enero)</option><option value="2026">2026</option><option value="2027">2027</option></select><span class="hint">En automático, la PILA de cada período usa el mínimo de su año.</span></div>
+        <div class="field"><label for="par-smmlv">Salario mínimo mensual (SMMLV)</label><div class="money"><span>$</span><input id="par-smmlv" inputmode="numeric" autocomplete="off"></div><span class="hint" id="par-smmlv-h">Decreto 1469 de 2025.</span></div>
+        <div class="field"><label for="par-aux">Auxilio de transporte</label><div class="money"><span>$</span><input id="par-aux" inputmode="numeric" autocomplete="off"></div><span class="hint" id="par-aux-h">Decreto 1470 de 2025.</span></div>
         <div class="two">
           <div class="field"><label for="par-hm">Horas ordinarias al mes</label><input type="number" id="par-hm" min="1" step="1"></div>
           <div class="field"><label for="par-dom">Recargo dominical y festivo (%)</label><input type="number" id="par-dom" min="0" step="1"></div>
         </div>
         <div class="field"><label for="par-noc">Recargo nocturno (%)</label><input type="number" id="par-noc" min="0" step="1"></div>
-        <button class="btn ghost" id="par-reset" type="button">Restablecer valores 2026</button>
+        <button class="btn ghost" id="par-reset" type="button">Restablecer valores oficiales</button>
       </div>
       <div style="display:grid;gap:1rem">
         <div class="card">
@@ -677,7 +679,7 @@ dialog.dlg::backdrop{background:rgba(13,20,36,.65)}
 
   <section class="guias-home" aria-labelledby="gh-t">
     <h2 id="gh-t">Qué puedes hacer con la Calculadora Laboral</h2>
-    <p>Esta herramienta gratuita reúne en un solo lugar los cálculos más frecuentes del trabajo en Colombia con los valores de 2026: planilla PILA para independientes, seguimiento de pagos y cobros, vacaciones, liquidación de contrato, horas extra y recargos, y desglose de tu sueldo. Tus datos se guardan solo en tu navegador.</p>
+    <p>Esta herramienta gratuita reúne en un solo lugar los cálculos más frecuentes del trabajo en Colombia con los valores de 2026 y el salario mínimo de 2027: planilla PILA para independientes, seguimiento de pagos y cobros, vacaciones, liquidación de contrato, horas extra y recargos, y desglose de tu sueldo. Tus datos se guardan solo en tu navegador.</p>
     <p>Cada cálculo está explicado en una guía con fórmulas, ejemplos numéricos y las normas en que se basa:</p>
     <ul class="gh-list">
       <li><a href="horas-extra.html">Cómo calcular las horas extra y recargos</a></li>
@@ -688,6 +690,7 @@ dialog.dlg::backdrop{background:rgba(13,20,36,.65)}
       <li><a href="cesantias-e-intereses.html">Cesantías e intereses sobre cesantías</a></li>
       <li><a href="prima-de-servicios.html">Prima de servicios 2026</a></li>
       <li><a href="vacaciones.html">Vacaciones: cálculo y compensación</a></li>
+      <li><a href="salario-minimo-2027.html">Salario mínimo 2027: cuánto queda y qué cambia</a></li>
       <li><a href="salario-minimo-auxilio-transporte-2026.html">Salario mínimo y auxilio de transporte 2026</a></li>
       <li><a href="costo-real-de-un-empleado.html">Costo real de un empleado</a></li>
       <li><a href="contratista-vs-empleado.html">Contratista vs empleado</a></li>
@@ -710,7 +713,7 @@ dialog.dlg::backdrop{background:rgba(13,20,36,.65)}
   </div>
 
   <footer class="foot">
-    Referencia informativa basada en la normativa vigente en 2026. Antes de pagar o liquidar, confirma los valores en tu operador PILA, con tu contador o en el Ministerio de Trabajo. Tus registros se guardan únicamente en este navegador.
+    Referencia informativa basada en la normativa vigente en 2026 y en el salario mínimo anunciado para 2027. Antes de pagar o liquidar, confirma los valores en tu operador PILA, con tu contador o en el Ministerio de Trabajo. Tus registros se guardan únicamente en este navegador.
     <div class="foot-links">
       <a href="blog.html">Guías</a>
       <a href="sobre-nosotros.html">Sobre el sitio</a>
@@ -735,7 +738,7 @@ dialog.dlg::backdrop{background:rgba(13,20,36,.65)}
   <h2 id="dlg-terms-t">Términos, Condiciones y Descargo de Responsabilidad</h2>
   <p class="lead" style="margin-top:.8rem">Aviso legal importante sobre el uso de las herramientas de cálculo.</p>
   <div class="notes" style="gap:1rem">
-    <p class="note info"><b>Naturaleza informativa:</b> Esta aplicación web es una guía de referencia basada en la legislación laboral y de seguridad social vigente en Colombia para el año 2026. Los resultados son estimaciones matemáticas orientativas y no constituyen un dictamen jurídico ni financiero oficial.</p>
+    <p class="note info"><b>Naturaleza informativa:</b> Esta aplicación web es una guía de referencia basada en la legislación laboral y de seguridad social vigente en Colombia para 2026 y en el salario mínimo anunciado para 2027. Los resultados son estimaciones matemáticas orientativas y no constituyen un dictamen jurídico ni financiero oficial.</p>
     <p class="note info"><b>Validación profesional obligatoria:</b> Antes de realizar pagos formales en operadores PILA, firmar acuerdos de liquidación o tomar decisiones contractuales, <b>debes validar los valores exactos con tu contador, un asesor legal o directamente ante las entidades competentes</b> (Ministerio del Trabajo, UGPP o tu operador autorizado). El creador de esta aplicación no asume responsabilidad por decisiones tomadas con base en estos cálculos automatizados.</p>
   </div>
   <div style="margin-top:1.5rem;text-align:right"><button class="btn small" type="button" data-close>Cerrar</button></div>
@@ -760,10 +763,19 @@ dialog.dlg::backdrop{background:rgba(13,20,36,.65)}
    ========================================================================== */
 // ==CALC==
 const DEF = {
-  params: {v: 1, smmlv: 1750905, aux: 249095, horasMes: 210, dominical: 90, nocturno: 35},
+  params: {v: 2, anio: "auto", custom: false, smmlv: 1750905, aux: 249095, horasMes: 210, dominical: 90, nocturno: 35},
   perfil: {basePct: 40, arl: "1", caja: "0", redondeo: true, arlContratante: true},
   doc: "", sabados: false, theme: "auto", paidThrough: "", asked: false, inputs: {}
 };
+// Salario mínimo y auxilio de transporte por año. Para un año nuevo: agrega una línea y sube params.v.
+const MINIMOS = {
+  2026: {smmlv: 1750905, aux: 249095, norma: "Decreto 1469 de 2025, ratificado por el Decreto 0159 de 2026.", normaAux: "Decreto 1470 de 2025."},
+  2027: {smmlv: 1927746, aux: 294254, norma: "Acuerdo de concertación del 15 de diciembre de 2026 (+10,1%). Rige desde el 1 de enero de 2027.", normaAux: "Acuerdo de concertación del 15 de diciembre de 2026 (+18,13%)."}
+};
+const ANIOS_MIN = Object.keys(MINIMOS).map(Number).sort();
+function anioMinimo(y) { return Math.min(Math.max(+y || ANIOS_MIN[0], ANIOS_MIN[0]), ANIOS_MIN[ANIOS_MIN.length - 1]); }
+// Parámetros para un año dado: si el usuario no escribió valores propios, toma el mínimo de ese año.
+function paramsDelAnio(p, y) { if (p.custom) return p; const m = MINIMOS[anioMinimo(y)]; return Object.assign({}, p, {smmlv: m.smmlv, aux: m.aux}); }
 const ARL = {
   "0": {n: "Sin ARL", r: 0, d: ""},
   "1": {n: "Riesgo I", r: 0.00522, d: "Mínimo: oficina, consultoría"},
@@ -1027,6 +1039,11 @@ function calcPila76(dias, arlKey, P, redondeo) {
   let saveT;
   const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(lsSave, 300); };
   const P = () => S.settings.params;
+  // Año de los valores: "auto" cambia solo el 1 de enero; 2026 o 2027 lo fija el usuario.
+  const anioActivo = () => { const a = P().anio; return anioMinimo(a === "auto" || !a ? today0().getFullYear() : a); };
+  function syncMinimo() { const p = P(); if (!p.custom) { const m = MINIMOS[anioActivo()]; p.smmlv = m.smmlv; p.aux = m.aux; } }
+  // PILA: en automático, cada período usa el mínimo de su propio año (dic. 2026 → 2026, ene. 2027 → 2027).
+  const Pper = per => { const p = P(); return p.anio === "auto" && !p.custom ? paramsDelAnio(p, +String(per).slice(0, 4)) : p; };
   const perfil = () => S.settings.perfil;
   // Un período cuenta como pagado si su registro está marcado o si no es posterior a "estoy al día hasta".
   const isPaid = (per, rec) => {
@@ -1179,8 +1196,8 @@ function calcPila76(dias, arlKey, P, redondeo) {
     const pf = perfil();
     $("arlc-wrap").hidden = !(pf.arl === "4" || pf.arl === "5");
     const hon = mv("pila-hon"), cos = mv("pila-costos");
-    const c = calcPila(hon, cos, pf, P());
-    const per = perVal();
+    const per = perVal(), PP = Pper(per);
+    const c = calcPila(hon, cos, pf, PP);
     const rec = S.records[periodId(per)];
     let rows = row("Salud", "12,5% del IBC", c.salud) + row("Pensión", "16% del IBC", c.pension);
     if (c.fsp) rows += row("Fondo de solidaridad pensional", PCT(c.fspRate) + " del IBC (desde 4 SMMLV)", c.fsp);
@@ -1196,9 +1213,10 @@ function calcPila76(dias, arlKey, P, redondeo) {
     } else {
       notes += '<p class="note info">Escribe los 2 últimos dígitos de tu cédula para ver tu fecha límite de pago.</p>';
     }
-    if (c.piso) notes += '<p class="note">El 40% de tus ingresos netos (' + COP(c.ibcBruto) + ') queda por debajo de 1 salario mínimo. Se aplicó el piso de ' + COP(P().smmlv) + '.</p>';
-    if (c.tope) notes += '<p class="note">Tu IBC supera 25 salarios mínimos. Se aplicó el tope de ' + COP(25 * P().smmlv) + '.</p>';
+    if (c.piso) notes += '<p class="note">El 40% de tus ingresos netos (' + COP(c.ibcBruto) + ') queda por debajo de 1 salario mínimo. Se aplicó el piso de ' + COP(PP.smmlv) + ', el salario mínimo de ' + per.slice(0, 4) + '.</p>';
+    if (c.tope) notes += '<p class="note">Tu IBC supera 25 salarios mínimos. Se aplicó el tope de ' + COP(25 * PP.smmlv) + '.</p>';
     if (c.bajoMinimo && hon > 0) notes += '<p class="note info">Con ingresos netos menores a 1 salario mínimo la ley no te obliga a cotizar como independiente. Si trabajas por días o semanas, mira más abajo la calculadora del cotizante 76, o consulta las opciones con tu EPS o contador.</p>';
+    if (PP.smmlv !== P().smmlv) notes += '<p class="note info">Para el período de ' + esc(periodLabel(per)) + ' se usa el salario mínimo de ' + per.slice(0, 4) + ' (' + COP(PP.smmlv) + ').</p>';
     if (pf.arl === "0") notes += '<p class="note info">La ARL es obligatoria si tu contrato dura más de un mes y es de riesgo I a III, o si tu actividad es de riesgo IV o V.</p>';
     const real = mv("pila-real");
     if (real && hon && real !== c.total) notes += '<p class="note info">Pagaste <b>' + COP(real) + '</b> y la calculadora estima ' + COP(c.total) + ' (diferencia de ' + COP(Math.abs(real - c.total)) + '). Puede deberse a tu IBC real, a los días cotizados o al redondeo. En el historial cuenta lo que pagaste.</p>';
@@ -1256,7 +1274,7 @@ function calcPila76(dias, arlKey, P, redondeo) {
     const per = perVal(), hon = mv("pila-hon"), real = mv("pila-real");
     if (!hon && !real) { toast("Escribe los honorarios del período o el valor que pagaste."); return; }
     readPerfilFromUI();
-    const cos = mv("pila-costos"), c = hon ? calcPila(hon, cos, perfil(), P()) : {ibc: 0, salud: 0, pension: 0, fsp: 0, arl: 0, caja: 0, total: real};
+    const cos = mv("pila-costos"), c = hon ? calcPila(hon, cos, perfil(), Pper(per)) : {ibc: 0, salud: 0, pension: 0, fsp: 0, arl: 0, caja: 0, total: real};
     const id = periodId(per), old = S.records[id] || {}, paid = markPaid || !!old.paid;
     S.records[id] = {period: per, honorarios: hon, costos: cos, ibc: c.ibc, salud: c.salud, pension: c.pension, fsp: c.fsp, arl: c.arl, caja: c.caja, total: c.total,
       real, planilla: $("pila-num").value.trim().slice(0, 20), arlLevel: perfil().arl, cajaPct: perfil().caja, basePct: perfil().basePct,
@@ -1551,10 +1569,15 @@ function calcPila76(dias, arlKey, P, redondeo) {
     p.dominical = nv("par-dom"); p.nocturno = nv("par-noc");
   }
   function applyParamsUI() {
-    const p = P(); setMoney("par-smmlv", p.smmlv); setMoney("par-aux", p.aux); $("par-hm").value = p.horasMes; $("par-dom").value = p.dominical; $("par-noc").value = p.nocturno;
+    syncMinimo();
+    const p = P(), m = MINIMOS[anioActivo()]; $("par-anio").value = p.anio || "auto";
+    $("par-smmlv-h").textContent = p.custom ? "Valor escrito por ti. Usa «Restablecer» para volver al oficial." : "Valor " + anioActivo() + ": " + m.norma;
+    $("par-aux-h").textContent = p.custom ? "Valor escrito por ti." : "Valor " + anioActivo() + ": " + m.normaAux;
+    setMoney("par-smmlv", p.smmlv); setMoney("par-aux", p.aux); $("par-hm").value = p.horasMes; $("par-dom").value = p.dominical; $("par-noc").value = p.nocturno;
   }
-  ["par-smmlv", "par-aux", "par-hm", "par-dom", "par-noc"].forEach(id => $(id).addEventListener("input", () => { readParams(); lsSave(); buildHex(); renderAll(); }));
-  $("par-reset").addEventListener("click", () => { S.settings.params = clone(DEF.params); applyParamsUI(); lsSave(); buildHex(); renderAll(); toast("Valores 2026 restablecidos."); });
+  ["par-smmlv", "par-aux", "par-hm", "par-dom", "par-noc"].forEach(id => $(id).addEventListener("input", () => { if (id === "par-smmlv" || id === "par-aux") P().custom = true; readParams(); lsSave(); buildHex(); renderAll(); }));
+  $("par-anio").addEventListener("change", e => { const p = P(); p.anio = e.target.value; p.custom = false; applyParamsUI(); lsSave(); buildHex(); renderAll(); toast("Usando los valores de " + anioActivo() + "."); });
+  $("par-reset").addEventListener("click", () => { S.settings.params = clone(DEF.params); applyParamsUI(); lsSave(); buildHex(); renderAll(); toast("Valores oficiales de " + anioActivo() + " restablecidos."); });
 
   $("bk-dl").addEventListener("click", () => {
     download("respaldo-calculadora-laboral-" + iso(today0()) + ".json", JSON.stringify({app: "calculadora-laboral", version: 2, exportedAt: new Date().toISOString(), records: S.records, cobros: S.cobros, settings: S.settings}, null, 2), "application/json");
@@ -1706,7 +1729,7 @@ function calcPila76(dias, arlKey, P, redondeo) {
   }
   function renderAll() { renderPila(); renderP76(); renderHistory(); renderCobros(); renderSueldo(); renderVac(); renderLiq(); updateHex(); renderCobrar(); renderParRates(); renderHome(); }
 
-  lsLoad(); seedExamples(); restoreInputs(); applyPerfilUI(); applyParamsUI(); applyTheme();
+  lsLoad(); syncMinimo(); seedExamples(); restoreInputs(); applyPerfilUI(); applyParamsUI(); applyTheme();
   $("aj-sab").checked = !!S.settings.sabados; $("aj-upto").value = S.settings.paidThrough || ""; setDoc(S.settings.doc);
   resetCbForm(); buildHex();
   let start = (location.hash || "").replace("#", ""); if (KEYS.indexOf(start) < 0) start = "inicio";
@@ -1718,6 +1741,7 @@ function calcPila76(dias, arlKey, P, redondeo) {
 /* Blog en Inicio: Artículos del blog vinculados a archivos HTML estáticos en la raíz. */
 (function () {
   var BLOG = [
+    {tag: "Cifras 2027", t: "Salario mínimo 2027: cuánto queda y qué cambia", d: "$ 1.927.746 más $ 294.254 de auxilio: aportes, PILA, umbrales y costo para el empleador.", href: "salario-minimo-2027.html", ic: "📈"},
     {tag: "Jornada laboral 2026", t: "Cómo calcular las horas extra y recargos", d: "Valor de la hora con 42 horas, noche desde las 7 p. m. y dominical al 90%, con un mes de ejemplo.", href: "horas-extra.html", ic: "⏱️"},
     {tag: "Estabilidad laboral", t: "Indemnización por despido sin justa causa", d: "Fórmulas por tipo de contrato, tabla por años de servicio y qué hacer si no te pagan.", href: "indemnizacion.html", ic: "⚖️"},
     {tag: "Seguridad social", t: "PILA para independientes, paso a paso", d: "IBC del 40%, salud, pensión, solidaridad y ARL, con tres ejemplos y fechas de pago.", href: "guia-pila-2026.html", ic: "🧾"},

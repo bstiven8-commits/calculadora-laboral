@@ -732,6 +732,7 @@ tab_um = tabla(["Umbral", "Valor en 2026", "Para qué sirve"], [[a, f(S * m), c]
 SMM = f'''<p class="lead">El salario mínimo es la base de casi todos los cálculos laborales: aportes, indemnizaciones, auxilio de transporte, límites de cotización. Para 2026 el salario mínimo mensual legal vigente (SMMLV) es de <b>{f(S)}</b> y el auxilio de transporte de <b>{f(AUX)}</b>. Esta guía reúne los valores y los umbrales que se derivan de ellos.</p>
 <h2>Valores vigentes en 2026</h2>
 {tabla(["Concepto", "Valor"], [["Salario mínimo mensual (SMMLV)", f(S)], ["Auxilio de transporte mensual", f(AUX)], ["SMMLV más auxilio de transporte", f(S + AUX)], ["Salario mínimo diario (÷ 30)", f(S / 30)], ["Valor de la hora ordinaria (÷ 210, jornada de 42 horas)", f(S / 210)]], numericas=(1,))}
+<p class="box"><b>¿Buscas 2027?</b> El salario mínimo de 2027 será de $ 1.927.746 y el auxilio de transporte de $ 294.254. Mira <a href="salario-minimo-2027.html">qué cambia con el salario mínimo 2027</a>.</p>
 <p>Estos valores corresponden a los Decretos 1469 y 1470 de 2025. El decreto del salario mínimo fue objeto de una medida cautelar del Consejo de Estado en 2026 que posteriormente se levantó. Los valores de esta página son los vigentes en la fecha de actualización; verifica siempre la normativa más reciente.</p>
 <h2>Los umbrales que debes conocer</h2>
 <p>Muchas reglas laborales se activan por múltiplos del salario mínimo:</p>
@@ -764,6 +765,81 @@ ARTICULOS.append(dict(
          ("¿Cuál es el valor de la hora ordinaria con salario mínimo?", f"Con jornada de 42 horas, {f(S)} ÷ 210 = {f(S/210)}."),
          ("¿Cuál es el salario mínimo para el salario integral?", f"13 SMMLV, es decir {f(13*S)} en 2026.")],
     fuentes=[("Decreto 1469 de 2025 (salario mínimo 2026)", None), ("Decreto 1470 de 2025 (auxilio de transporte 2026)", None), ("Ley 2121 de 2021 (auxilio de conectividad digital)", None), F_CST, F_MT, F_GN]))
+
+# ------------------------------------------------------------------ SALARIO MÍNIMO 2027
+S27 = 1927746          # SMMLV 2027 (acuerdo de concertación del 15 dic 2026, +10,1%)
+AUX27 = 294254         # auxilio de transporte 2027 (+18,13%)
+REV27 = "16 de diciembre de 2026"
+
+def pila_min(smm, arl=.00522):
+    d = dict(salud=up(smm * .125), pension=up(smm * .16), arl=up(smm * arl))
+    d["total"] = d["salud"] + d["pension"] + d["arl"]
+    return d
+
+def costo_min(smm, aux):  # empleador exonerado (salud, SENA, ICBF), ARL riesgo I, caja 4%
+    b = smm + aux
+    return b + smm * (.12 + .00522 + .04) + b / 12 + b / 12 * .12 + b / 12 + smm * 15 / 360
+
+neto = lambda smm, aux: smm - 2 * smm * .04 + aux
+dif = lambda a, b: "+" + f(b - a)
+p26, p27 = pila_min(S), pila_min(S27)
+c26, c27 = costo_min(S, AUX), costo_min(S27, AUX27)
+INC = pc(round((S27 / S - 1) * 100, 1)).replace(".", ",")
+INCA = f"{(AUX27 / AUX - 1) * 100:.2f}".replace(".", ",")
+
+SM27 = f'''<p class="lead">Ya se conoce el salario mínimo de 2027. El Gobierno, los gremios y las centrales obreras acordaron un aumento del <b>{INC}%</b>: el salario mínimo mensual legal vigente (SMMLV) pasa de {f(S)} a <b>{f(S27)}</b> y el auxilio de transporte sube {INCA}%, hasta <b>{f(AUX27)}</b>. Quien gana el mínimo y recibe auxilio pasará de cobrar {f(S + AUX)} a <b>{f(S27 + AUX27)}</b> al mes. En esta guía verás qué cambia si eres empleado, independiente o empleador, con los cálculos hechos.</p>
+<h2>Salario mínimo 2027 frente a 2026</h2>
+{tabla(["Concepto", "2026", "2027", "Diferencia"], [
+ ["Salario mínimo mensual (SMMLV)", f(S), f(S27), dif(S, S27)],
+ ["Auxilio de transporte", f(AUX), f(AUX27), dif(AUX, AUX27)],
+ ["Mínimo más auxilio de transporte", f(S + AUX), f(S27 + AUX27), dif(S + AUX, S27 + AUX27)],
+ ["Salario mínimo diario (÷ 30)", f(S / 30), f(S27 / 30), dif(S / 30, S27 / 30)],
+ ["Hora ordinaria (÷ 210, jornada de 42 horas)", f(S / 210), f(S27 / 210), dif(S / 210, S27 / 210)]], numericas=(1, 2, 3))}
+<h2>Desde cuándo rige y qué falta</h2>
+<p>El aumento se anunció el 15 de diciembre de 2026 y rige desde el <b>1 de enero de 2027</b>. Es el primer incremento concertado en tres años: en 2024, 2025 y 2026 el mínimo se fijó por decreto ante la falta de acuerdo. Para que quede en firme, el Gobierno debe expedir los decretos del salario mínimo y del auxilio de transporte. Cuando se publiquen, actualizaremos esta guía con su número.</p>
+<p>Ojo con diciembre: los pagos de nómina, la prima y las liquidaciones de diciembre de 2026 se siguen calculando con el mínimo de 2026 ({f(S)}). El nuevo valor solo aplica a lo que se cause desde el 1 de enero.</p>
+<h2>Si eres independiente o contratista: tu PILA</h2>
+<p>El IBC de un independiente no puede ser inferior a 1 SMMLV, así que quien cotiza sobre el mínimo paga más desde 2027. Así queda la planilla mínima, con ARL de riesgo I y sin caja de compensación:</p>
+{tabla(["Aporte sobre 1 SMMLV", "2026", "2027"], [
+ ["Salud (12,5%)", f(p26["salud"]), f(p27["salud"])], ["Pensión (16%)", f(p26["pension"]), f(p27["pension"])],
+ ["ARL riesgo I (0,522%)", f(p26["arl"]), f(p27["arl"])], ["<b>Total mensual</b>", f"<b>{f(p26['total'])}</b>", f"<b>{f(p27['total'])}</b>"]], numericas=(1, 2))}
+<p>La diferencia es de {f(p27["total"] - p26["total"])} al mes. Afecta a todo independiente cuyo 40% de ingresos netos quede por debajo del nuevo mínimo, es decir, a quien gane menos de {f(S27 / .4)} al mes. Por ejemplo, con ingresos de $ 3.000.000 el 40% es $ 1.200.000: en 2026 se cotizaba sobre {f(S)} y en 2027 se cotiza sobre {f(S27)}.</p>
+<p><b>¿En qué planilla se nota?</b> Los independientes cotizan mes vencido: la planilla que pagas en enero de 2027 corresponde al período de diciembre de 2026 y se liquida con el mínimo de 2026. El nuevo valor aparece desde la planilla del período de enero de 2027, que se paga en febrero. Confírmalo con tu operador PILA si tienes dudas. Si cotizas por semanas como <a href="pila-por-semanas-cotizante-76.html">cotizante 76</a>, cada semana pasa a tener un IBC de {f(math.ceil(S27 / 4))}.</p>
+<h2>Si ganas el salario mínimo como empleado</h2>
+{tabla(["Concepto", "2026", "2027"], [
+ ["Salario", f(S), f(S27)], ["Aporte a salud (4%)", "−" + f(S * .04), "−" + f(S27 * .04)], ["Aporte a pensión (4%)", "−" + f(S * .04), "−" + f(S27 * .04)],
+ ["Auxilio de transporte", f(AUX), f(AUX27)], ["<b>Pago neto del mes</b>", f"<b>{f(neto(S, AUX))}</b>", f"<b>{f(neto(S27, AUX27))}</b>"]], numericas=(1, 2))}
+<p>Son {f(neto(S27, AUX27) - neto(S, AUX))} más al mes en el bolsillo. La base de cesantías y prima (salario más auxilio) sube a {f(S27 + AUX27)}, de modo que una prima semestral completa queda en {f((S27 + AUX27) / 2)}.</p>
+<p>Si ganas más del mínimo, tu aumento no es automático: depende de tu contrato o de una convención colectiva. Lo que sí cambia es el límite para recibir auxilio de transporte, que sube a {f(2 * S27)} (2 SMMLV).</p>
+<h2>Si eres empleador: costo de un trabajador de salario mínimo</h2>
+<p>Con exoneración de salud, SENA e ICBF, ARL de riesgo I y caja de compensación del 4%, sumando prestaciones y vacaciones provisionadas:</p>
+{tabla(["Concepto", "2026", "2027"], [["Costo mensual aproximado", f(c26), f(c27)], ["Costo anual aproximado (× 12)", f(c26 * 12), f(c27 * 12)]], numericas=(1, 2))}
+<p>Es un aumento de cerca de {f(c27 - c26)} al mes por trabajador. El desglose completo de cada aporte está en la guía de <a href="costo-real-de-un-empleado.html">costo real de un empleado</a>.</p>
+<h2>Los umbrales que se mueven con el mínimo</h2>
+{tabla(["Umbral", "2026", "2027"], [[a, f(S * m), f(S27 * m)] for a, m, c in um], numericas=(1, 2))}
+<ul>{"".join(f"<li><b>{a}:</b> {c}</li>" for a, m, c in um)}</ul>
+<h2>Cómo usar los valores 2027 en la calculadora</h2>
+<p>La <a href="index.html#inicio">calculadora</a> ya tiene los dos años. En modo automático usa el mínimo de 2026 hasta el 31 de diciembre y cambia sola al de 2027 el 1 de enero. En la planilla PILA, cada período usa el mínimo de su año: diciembre de 2026 con {f(S)} y enero de 2027 con {f(S27)}. Si quieres simular 2027 desde ya, entra a <a href="index.html#ajustes">Ajustes</a> y elige 2027 en «Año de los valores».</p>'''
+
+ARTICULOS.insert(0, dict(
+    file="salario-minimo-2027.html", tag="Cifras 2027", calc="index.html#ajustes", revisado=REV27,
+    h1="Salario mínimo 2027 en Colombia: cuánto queda y qué cambia para ti",
+    title="Salario mínimo 2027 en Colombia: $1.927.746 y auxilio de $294.254 | Calculadora Laboral",
+    desc="El salario mínimo 2027 sube 10,1% a $1.927.746 y el auxilio de transporte a $294.254. Qué cambia en tu PILA, tu sueldo neto y el costo para el empleador.",
+    card="$ 1.927.746 más $ 294.254 de auxilio: PILA, neto, costo para el empleador y umbrales 2027.",
+    resumen=[f"SMMLV 2027: {f(S27)} (+{INC}%). Auxilio de transporte: {f(AUX27)} (+{INCA}%).",
+             f"Con auxilio, quien gana el mínimo recibe {f(S27 + AUX27)} al mes desde el 1 de enero de 2027.",
+             f"La PILA mínima de un independiente pasa de {f(p26['total'])} a {f(p27['total'])}, desde el período de enero."],
+    body=SM27,
+    faq=[("¿Cuál es el salario mínimo en Colombia en 2027?", f"{f(S27)} mensuales, un aumento del {INC}% frente a 2026. Con el auxilio de transporte de {f(AUX27)}, quien tiene derecho a él recibe {f(S27 + AUX27)}."),
+         ("¿Desde cuándo se paga el nuevo salario mínimo?", "Desde el 1 de enero de 2027. La nómina, la prima y las liquidaciones de diciembre de 2026 se calculan con el mínimo de 2026."),
+         ("¿Cuánto paga de PILA un independiente en 2027?", f"Sobre 1 SMMLV, con ARL de riesgo I: salud {f(p27['salud'])}, pensión {f(p27['pension'])} y ARL {f(p27['arl'])}, para un total de {f(p27['total'])}. Se nota desde la planilla del período de enero, que se paga en febrero."),
+         ("¿Cuánto vale el día de salario mínimo en 2027?", f"{f(S27 / 30)} (el mínimo mensual dividido entre 30). La hora ordinaria, con jornada de 42 horas, vale {f(S27 / 210)}."),
+         ("¿Hasta qué salario se recibe auxilio de transporte en 2027?", f"Hasta 2 SMMLV, es decir {f(2 * S27)}.")],
+    fuentes=[("Acuerdo de concertación del salario mínimo 2027 anunciado por el Ministerio del Trabajo (15 de diciembre de 2026)", "https://www.mintrabajo.gov.co/"),
+             ("El Tiempo: salario mínimo 2027 queda en $1.927.746 y auxilio de transporte en $294.254", "https://www.eltiempo.com/economia/por-consenso-salario-minimo-2027-queda-en-1927746-y-auxilio-de-transporte-en-294254-asi-quedan-las-cuentas-con-el-incremento-de-10-1-por-ciento-3609537"),
+             ("Decreto 1273 de 2018 (cotización mes vencido de independientes)", "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=87624"),
+             F_CST, F_MT, F_GN]))
 
 # ------------------------------------------------------------------ COSTO REAL DE UN EMPLEADO
 bcx = SAL + AUX
@@ -1066,7 +1142,7 @@ def cards(items):
 
 FOOT = "".join(f'<a href="{a["file"]}">{t}</a>' for a, t in [(x, x["h1"].split(":")[0].split(" en Colombia")[0][:48]) for x in ARTICULOS[:6]])
 
-def render(file, title, desc, h1, tag, body, calc="index.html#inicio", resumen=None, faq=None, fuentes=None, article=True, more_from=None):
+def render(file, title, desc, h1, tag, body, calc="index.html#inicio", resumen=None, faq=None, fuentes=None, article=True, more_from=None, revisado=None):
     body, toc = prep(body)
     fq, fq_ld = faq_html(faq)
     palabras = len(re.sub(r"<[^>]+>", " ", body + fq).split())
@@ -1082,7 +1158,7 @@ def render(file, title, desc, h1, tag, body, calc="index.html#inicio", resumen=N
     if fq_ld: ld.append(fq_ld)
     jsonld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     norma = (f' · Norma base: {fuentes[0][0]} (<a href="#fuentes">ver fuentes</a>)' if fuentes else "")
-    metaline = (f'<p class="meta">Revisado el {REVISADO}{norma} · {mins} min de lectura · Elaborado por el equipo editorial de {MARCA} (<a href="sobre-nosotros.html">cómo trabajamos</a>)</p>' if article
+    metaline = (f'<p class="meta">Revisado el {revisado or REVISADO}{norma} · {mins} min de lectura · Elaborado por el equipo editorial de {MARCA} (<a href="sobre-nosotros.html">cómo trabajamos</a>)</p>' if article
                 else f'<p class="meta">Actualizado en {ACTUALIZADO}</p>')
     cta = (f'<div class="cta"><p><b>¿Quieres calcularlo con tus propios valores?</b></p><a class="btn" href="{calc}">Abrir la calculadora interactiva</a></div>' if article else "")
     disc = ('<p class="meta">Información de referencia basada en la normativa vigente en 2026. Es una estimación orientativa y no reemplaza la asesoría de un contador o abogado laboral. Verifica los valores en tu operador PILA, ante la UGPP o el Ministerio del Trabajo.</p>' if article else "")
@@ -1106,7 +1182,7 @@ for i, a in enumerate(ARTICULOS):
     otros = [x for x in ARTICULOS if x is not a]
     k = ARTICULOS.index(a)
     rel = [ARTICULOS[(k + d) % len(ARTICULOS)] for d in (1, 2, 3)]
-    resumen_lect[a["file"]] = render(a["file"], a["title"], a["desc"], a["h1"], a["tag"], a["body"], a["calc"], a.get("resumen"), a.get("faq"), a.get("fuentes"), True, rel)
+    resumen_lect[a["file"]] = render(a["file"], a["title"], a["desc"], a["h1"], a["tag"], a["body"], a["calc"], a.get("resumen"), a.get("faq"), a.get("fuentes"), True, rel, a.get("revisado"))
 
 BLOGP = ('<p class="lead">Guías claras y con ejemplos numéricos de 2026 sobre seguridad social, liquidación, prestaciones, horas extra e indemnizaciones en Colombia. Cada guía cita las normas en que se basa y enlaza a la calculadora para que pruebes tus propios valores.</p>'
          + '<h2>Todas las guías</h2>' + cards(ARTICULOS))
